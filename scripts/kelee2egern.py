@@ -150,9 +150,12 @@ MODULES=[
        author="可莉（Egern 原生版由 Hark 改写）",
        icon="https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TXDocs.png",
        drop=(), extra_hosts=(), min_rules=0, min_rewrites=2),
-  dict(url="https://loon.103516.xyz/Plugin/WeChat.lpx", out="WeChat-hark.yaml",
+  dict(urls=["https://kelee.one/Tool/Loon/Lpx/Weixin_Official_Accounts_remove_ads.lpx",
+            "https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx",
+            "https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx"],
+       out="WeChat-hark.yaml",
        name="微信",
-       desc="微信公众号、小程序去广告以及微信外部链接解锁。源自 loon.103516.xyz WeChat.lpx（{date}，整合可莉等作者规则），每周由 GitHub Actions 自动转换。",
+       desc="微信公众号、小程序去广告以及微信外部链接解锁。源自可莉 WeChat 三件套（公众号去广告 / 小程序去广告 / 外部链接解锁，{date}），每周由 GitHub Actions 自动转换。",
        author="RuCu6, zZPiglet, blackmatrix7, zirawell, 可莉（Egern 原生版由 Hark 改写）",
        icon="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeChat.png",
        drop=(), extra_hosts=(), min_rules=5, min_rewrites=50),
@@ -161,11 +164,17 @@ MODULES=[
 if __name__=="__main__":
     import urllib.request,tempfile,os,yaml
     for m in MODULES:
-        req=urllib.request.Request(m["url"],headers={"User-Agent":UA})
-        body=urllib.request.urlopen(req,timeout=60).read().decode("utf-8")
-        if not re.match(r"#!name\s*=",body) or ("[Rule]" not in body and "[Rewrite]" not in body):
-            sys.exit(f"unexpected content from {m['url']}: {body[:200]!r}")
-        dm=re.search(r"^#!date\s*=\s*(.+)$",body,re.M); date=dm.group(1).strip() if dm else "unknown"
+        urls=m.get("urls") or [m["url"]]
+        bodies=[]; dates=[]
+        for u in urls:
+            req=urllib.request.Request(u,headers={"User-Agent":UA})
+            body=urllib.request.urlopen(req,timeout=60).read().decode("utf-8")
+            if not re.match(r"#!name\s*=",body) or not any(s in body for s in ("[Rule]","[Rewrite]","[Script]","[MitM]")):
+                sys.exit(f"unexpected content from {u}: {body[:200]!r}")
+            dm=re.search(r"^#!date\s*=\s*(.+)$",body,re.M)
+            if dm: dates.append(dm.group(1).strip())
+            bodies.append(body)
+        body="\n".join(bodies); date=max(dates) if dates else "unknown"
         with tempfile.NamedTemporaryFile("w",suffix=".lpx",delete=False,encoding="utf-8") as f:
             f.write(body); tmp=f.name
         o,n,r,s=convert(tmp,m["name"],m["desc"].format(date=date),m["author"],m["icon"],drop=m["drop"])
