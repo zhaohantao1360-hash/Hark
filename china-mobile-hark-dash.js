@@ -385,7 +385,7 @@ function isAutoLogin(url) {
   if (/10086\.online-cmcc\.cn/.test(url)) return /(autoLogin|refreshSession|\/login)/i.test(url.replace(/\?.*$/, ''));
   // 老主机：autoLogin（登录）与 refreshSession（会话刷新，App 自动调用）都认
   return /client\.app\.coc\.10086\.cn/.test(url) &&
-    (/\/biz-orange\/[A-Z]{2}\/.*(autoLogin|refreshSession)/.test(url) || /\/biz-orange\/LN\/uam[a-z]*login\//i.test(url));
+    /\/biz-orange\/[A-Z]{2}\/.*(autoLogin|refreshSession)/.test(url);
 }
 
 function dlog(ctx, msg) {
