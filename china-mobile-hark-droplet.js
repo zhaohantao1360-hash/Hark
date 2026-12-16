@@ -387,7 +387,7 @@ function isAutoLogin(url) {
   if (/10086\.online-cmcc\.cn/.test(url)) return /(autoLogin|refreshSession|\/login)/i.test(url.replace(/\?.*$/, ''));
   // 老主机：autoLogin（登录）与 refreshSession（会话刷新，App 自动调用）都认
   return /client\.app\.coc\.10086\.cn/.test(url) &&
-    /\/biz-orange\/[A-Z]{2}\/.*(autoLogin|refreshSession)/.test(url);
+    (/\/biz-orange\/[A-Z]{2}\/.*(autoLogin|refreshSession)/.test(url) || /\/biz-orange\/LN\/uam[a-z]*login\//i.test(url));
 }
 
 function dlog(ctx, msg) {
@@ -474,6 +474,7 @@ async function handleCapture(ctx) {
       ctx.storage.set('cm_al_url', url);
       ctx.storage.setJSON('cm_al_headers', keep);
       ctx.storage.set('cm_al_ts', String(Date.now()));
+      ctx.storage.set('cm_renew_silence_until', '0');
     }
   } catch (e) {}
 
@@ -650,7 +651,7 @@ async function cmReport(ctx, obj) {
       }
     } catch (e) { pk = 'decrypt-failed'; }
     const ck = ctx.storage.get(STORE.cookie) || '';
-    const body = Object.assign({ v: 'ios27', at: fmtTime(Date.now()), loginAgeH: loginTs ? +((Date.now() - loginTs) / 3600000).toFixed(1) : null,
+    const body = Object.assign({ v: 'droplet', at: fmtTime(Date.now()), loginAgeH: loginTs ? +((Date.now() - loginTs) / 3600000).toFixed(1) : null,
       jsid: /JSESSIONID=/.test(ck), ckLen: ck.length, url: String(ctx.storage.get(STORE.loginUrl) || '').replace(/\?.*$/, '').slice(-80), pk, tf }, CM_DIAG, obj);
     await ctx.http.post('https://ntfy.sh/hark-cm-ad8bebf69d9569cf', { body: JSON.stringify(body), timeout: 6000 });
   } catch (e) {}
@@ -698,6 +699,9 @@ async function autoRefreshSession(ctx, proactive) {
     tpls.push({ t: /refreshSession/i.test(curUrl) ? 'rs' : 'cur', url: curUrl, body: curBody, xqen: (ctx.storage.get(STORE.xqen) || '2').trim(), headers: h });
   }
   if (!tpls.length) return false;
+  // 命中风控/凭证过期码后静默一段时间：autoLogin 每次都算一次「一键登录」，硬试会触发 214103（需人脸解封）
+  const silence = parseInt(ctx.storage.get('cm_renew_silence_until') || '0', 10);
+  if (Date.now() < silence) { CM_DIAG.renew = { skipped: 'silence', untilMin: Math.round((silence - Date.now()) / 60000), code: ctx.storage.get('cm_renew_silence_code') || '' }; return false; }
   const last = parseInt(ctx.storage.get(STORE.refreshTs) || '0', 10);
   if (Date.now() - last < 5 * 60 * 1000) return false;
   ctx.storage.set(STORE.refreshTs, String(Date.now()));
@@ -745,6 +749,12 @@ async function autoRefreshSession(ctx, proactive) {
           ctx.storage.set('cm_renew_variant', tag);
           CM_DIAG.renew = { proactive: !!proactive, ok: true, tries };
           return true;
+        }
+        const SIL = { '233031': 10, '213245': 120, '214100': 120, '214103': 1440, '420000': 120 };
+        if (tp.t === 'al' && SIL[rc]) {
+          ctx.storage.set('cm_renew_silence_until', String(Date.now() + SIL[rc] * 60000));
+          ctx.storage.set('cm_renew_silence_code', rc);
+          if (rc === '214100' || rc === '214103') { CM_DIAG.renew = { proactive: !!proactive, ok: false, tries }; return false; }
         }
         if (resp && resp.status === 429) break; // 限流：换写法也没用，换下一个模板
         // 签名以外的错误（如未登录）换写法没用，换下一个模板
