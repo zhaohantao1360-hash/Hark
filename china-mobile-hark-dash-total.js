@@ -464,6 +464,15 @@ async function handleCapture(ctx) {
       keep[k] = Array.isArray(src[k]) ? src[k].join(', ') : String(src[k]);
     }
     ctx.storage.setJSON(STORE.loginHeaders, keep);
+    // autoLogin 模板单独存一份：App 平时自动调的 refreshSession 会覆盖主模板，
+    // 而会话一旦被注销（410000），只有 autoLogin 能换回新会话
+    if (!/refreshSession/i.test(url.replace(/\?.*$/, ''))) {
+      ctx.storage.set('cm_al_enc', body);
+      ctx.storage.set('cm_al_xqen', usedQen);
+      ctx.storage.set('cm_al_url', url);
+      ctx.storage.setJSON('cm_al_headers', keep);
+      ctx.storage.set('cm_al_ts', String(Date.now()));
+    }
   } catch (e) {}
 
   if (changed) {
@@ -672,64 +681,76 @@ function renewOk(rc, got) {
 // 登录过期时：重放捕获到的 autoLogin 请求换新 Cookie（5 分钟内最多一次）
 // 先重新签名；签名仍错就换 jsessionid=null、再换用当前 Cookie 重加密正文，最多试 3 种
 async function autoRefreshSession(ctx, proactive) {
-  const url = ctx.storage.get(STORE.loginUrl) || '';
-  const body = ctx.storage.get(STORE.paramsEnc) || '';
-  if (!url || !body) return false;
+  // 模板：优先单独保存的 autoLogin，其次最近一次捕获的（可能是 refreshSession）
+  const tpls = [];
+  const alUrl = ctx.storage.get('cm_al_url') || '', alBody = ctx.storage.get('cm_al_enc') || '';
+  if (alUrl && alBody) {
+    let h = {}; try { h = ctx.storage.getJSON('cm_al_headers') || {}; } catch (e) {}
+    tpls.push({ t: 'al', url: alUrl, body: alBody, xqen: (ctx.storage.get('cm_al_xqen') || '2').trim(), headers: h });
+  }
+  const curUrl = ctx.storage.get(STORE.loginUrl) || '', curBody = ctx.storage.get(STORE.paramsEnc) || '';
+  if (curUrl && curBody && curBody !== alBody) {
+    let h = {}; try { h = ctx.storage.getJSON(STORE.loginHeaders) || {}; } catch (e) {}
+    tpls.push({ t: /refreshSession/i.test(curUrl) ? 'rs' : 'cur', url: curUrl, body: curBody, xqen: (ctx.storage.get(STORE.xqen) || '2').trim(), headers: h });
+  }
+  if (!tpls.length) return false;
   const last = parseInt(ctx.storage.get(STORE.refreshTs) || '0', 10);
   if (Date.now() - last < 5 * 60 * 1000) return false;
   ctx.storage.set(STORE.refreshTs, String(Date.now()));
-  let base = {};
-  try { base = ctx.storage.getJSON(STORE.loginHeaders) || {}; } catch (e) {}
-  if (!Object.keys(base).some((k) => /^x-qen$/i.test(k))) base['x-qen'] = ctx.storage.get(STORE.xqen) || '2';
-  if (!Object.keys(base).some((k) => /^content-type$/i.test(k))) base['Content-Type'] = 'application/json';
-  if (!Object.keys(base).some((k) => /^user-agent$/i.test(k))) base['User-Agent'] = UA_WAP;
   const oldCookie = ctx.storage.get(STORE.cookie) || '';
-  if (oldCookie) base['Cookie'] = oldCookie;
   const jm = oldCookie.match(/JSESSIONID=(.+?)(;|$)/);
   const jsid = jm ? jm[1] : 'null';
-  let params = {};
-  try { params = decryptParams(ctx); } catch (e) {}
-  const xk = params.xk || '';
-  const xqen = (ctx.storage.get(STORE.xqen) || '2').trim();
-  const variants = [
-    { n: 'sign', b: body, j: jsid },
-    { n: 'nulljs', b: body, j: 'null' },
-  ];
-  if (oldCookie && REQ_KEY[xqen] && params && Object.keys(params).length) {
-    try {
-      const nb = cmEncrypt(JSON.stringify(Object.assign({}, params, { t: oldCookie })), REQ_KEY[xqen], REQ_IV[xqen]);
-      variants.push({ n: 'rebody', b: nb, j: jsid });
-    } catch (e) {}
-  }
   const tries = [];
-  for (const v of variants) {
-    try {
-      const headers = resignHeaders(base, url, xk, v.j);
-      const resp = await ctx.http.post(url, { headers, body: v.b, timeout: 15000 });
-      const got = !!resp && absorbSetCookie(ctx, resp.headers);
-      let rc = '', rd = '', raw = '';
+  for (const tp of tpls) {
+    const base = Object.assign({}, tp.headers);
+    if (!Object.keys(base).some((k) => /^x-qen$/i.test(k))) base['x-qen'] = tp.xqen;
+    if (!Object.keys(base).some((k) => /^content-type$/i.test(k))) base['Content-Type'] = 'application/json';
+    if (!Object.keys(base).some((k) => /^user-agent$/i.test(k))) base['User-Agent'] = UA_WAP;
+    if (oldCookie) base['Cookie'] = oldCookie;
+    let params = {};
+    try { if (REQ_KEY[tp.xqen]) params = JSON.parse(cmDecrypt(tp.body, REQ_KEY[tp.xqen], REQ_IV[tp.xqen])); } catch (e) {}
+    const xk = params.xk || '';
+    const variants = [
+      { n: 'sign', b: tp.body, j: jsid },
+      { n: 'nulljs', b: tp.body, j: 'null' },
+    ];
+    if (oldCookie && REQ_KEY[tp.xqen] && Object.keys(params).length) {
       try {
-        const text = typeof resp.text === 'function' ? await resp.text() : String(resp.body || '');
-        raw = 'pen=' + String(getHeader(resp.headers, 'x-pen') || '') + ' len=' + text.length + ' ' + text.slice(0, 50).replace(/[0-9]{6,}/g, '#');
-        const d = decodeResp(text, String(getHeader(resp.headers, 'x-pen') || '').trim());
-        rc = String((d && (d.retCode || (d.body && d.body.retCode))) || '');
-        rd = String((d && (d.retDesc || (d.body && d.body.retDesc))) || '').slice(0, 30);
-      } catch (e) { rc = 'undecodable'; }
-      tries.push({ v: v.n, http: resp ? resp.status : 0, cookie: got, rc, rd: rc === 'undecodable' ? raw : rd });
-      dlog(ctx, `自动续期[${v.n}] HTTP=${resp ? resp.status : 'no-resp'} 新Cookie=${got} ret=${rc}`);
-      if (resp && resp.status === 200 && renewOk(rc, got)) {
-        ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
-        ctx.storage.set('cm_renew_variant', v.n);
-        CM_DIAG.renew = { proactive: !!proactive, ok: true, tries };
-        return true;
+        const nb = cmEncrypt(JSON.stringify(Object.assign({}, params, { t: oldCookie })), REQ_KEY[tp.xqen], REQ_IV[tp.xqen]);
+        variants.push({ n: 'rebody', b: nb, j: jsid });
+      } catch (e) {}
+    }
+    for (const v of variants) {
+      const tag = tp.t + ':' + v.n;
+      try {
+        const headers = resignHeaders(base, tp.url, xk, v.j);
+        const resp = await ctx.http.post(tp.url, { headers, body: v.b, timeout: 15000 });
+        const got = !!resp && absorbSetCookie(ctx, resp.headers);
+        let rc = '', rd = '', raw = '';
+        try {
+          const text = typeof resp.text === 'function' ? await resp.text() : String(resp.body || '');
+          raw = 'pen=' + String(getHeader(resp.headers, 'x-pen') || '') + ' len=' + text.length + ' ' + text.slice(0, 50).replace(/[0-9]{6,}/g, '#');
+          const d = decodeResp(text, String(getHeader(resp.headers, 'x-pen') || '').trim());
+          rc = String((d && (d.retCode || (d.body && d.body.retCode))) || '');
+          rd = String((d && (d.retDesc || (d.body && d.body.retDesc))) || '').slice(0, 30);
+        } catch (e) { rc = 'undecodable'; }
+        tries.push({ v: tag, http: resp ? resp.status : 0, cookie: got, rc, rd: rc === 'undecodable' ? raw : rd });
+        dlog(ctx, `自动续期[${tag}] HTTP=${resp ? resp.status : 'no-resp'} 新Cookie=${got} ret=${rc}`);
+        if (resp && resp.status === 200 && renewOk(rc, got)) {
+          ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
+          ctx.storage.set('cm_renew_variant', tag);
+          CM_DIAG.renew = { proactive: !!proactive, ok: true, tries };
+          return true;
+        }
+        if (resp && resp.status === 429) break; // 限流：换写法也没用，换下一个模板
+        // 签名以外的错误（如未登录）换写法没用，换下一个模板
+        if (rc && rc !== '950102' && rc !== '950202' && rc !== '-9999' && rc !== 'undecodable' && !/sign|token|\u89e3\u5bc6/i.test(rd)) break;
+      } catch (e) {
+        tries.push({ v: tag, err: String((e && e.message) || e).slice(0, 40) });
       }
-      // 签名以外的错误（如未登录）换写法也没用，直接停
-      if (rc && rc !== '950102' && rc !== '950202' && rc !== '-9999' && rc !== 'undecodable' && !/sign|token|\u89e3\u5bc6/i.test(rd)) break;
-    } catch (e) {
-      tries.push({ v: v.n, err: String((e && e.message) || e).slice(0, 40) });
     }
   }
-  CM_DIAG.renew = { proactive: !!proactive, ok: false, tries };
+  CM_DIAG.renew = { proactive: !!proactive, ok: false, tries, alAgeH: ctx.storage.get('cm_al_ts') ? +((Date.now() - parseInt(ctx.storage.get('cm_al_ts'), 10)) / 3600000).toFixed(1) : null };
   return false;
 }
 
@@ -738,7 +759,7 @@ async function maybeProactiveRenew(ctx) {
   const lastOk = parseInt(ctx.storage.get('cm_renew_ok_ts') || '0', 10);
   const loginTs = parseInt(ctx.storage.get(STORE.loginTs) || '0', 10);
   const since = Date.now() - Math.max(lastOk, loginTs);
-  if (since < 8 * 3600 * 1000) return;
+  if (since < 6 * 3600 * 1000) return;
   await autoRefreshSession(ctx, true);
 }
 
