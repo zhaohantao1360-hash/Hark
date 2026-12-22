@@ -1,5 +1,5 @@
 #!name=One
-#!desc=One一个 解锁点播去除广告。静态转换自作者 Loon 插件（2026-12-22，原 script.hub 转换链接已改为自托管），脚本仍引用作者原版。注意：One 域名轮换频繁，静态版域名过期后需重新转换。
+#!desc=One一个 解锁点播去除广告. 最后更新: 2026/12/22 21:42:22 (北京时间) 静态转换版，每周自动同步上游域名。
 #!icon=https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/one.png
 
 [Script]

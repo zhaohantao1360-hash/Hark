@@ -1,0 +1,27 @@
+name: 同步 One 与广告必须死 Surge 模块
+
+on:
+  schedule:
+    - cron: "30 20 * * 0"   # 每周一 04:30（北京时间），错开可莉同步的 04:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 抓取或转换失败时脚本 exit 1，workflow 报错且不提交，保留上一版可用模块
+      - run: python scripts/sync_zht_modules.py
+      - run: node --check surge/BlockAds-helper.js
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add surge/One.sgmodule surge/BlockAds.sgmodule surge/BlockAds-helper.js
+          if git diff --cached --quiet; then echo "无变化"; else git commit -m "自动同步 One/广告必须死 Surge 模块 $(date -u +%F)" && git push; fi

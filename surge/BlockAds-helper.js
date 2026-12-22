@@ -1,7 +1,7 @@
 // 广告必须死 BlockAds Surge 辅助脚本
 // Loon 版 response.json.delete / response.body.replace / response.body.mock / response.json.jq
 // 在 Surge 无原生等价，静态转换时手工等价为 JS，按模块 argument=case-N 分发。
-// 原插件作者见 BlockAds.sgmodule 头部；本文件仅做格式等价转换。
+// 原插件作者见 BlockAds.sgmodule 头部；本文件由 scripts/sync_zht_modules.py 自动生成，勿手改。
 
 function delPath(o, path) {
   var ks = path.split('.'), cur = o;
