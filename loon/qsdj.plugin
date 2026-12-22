@@ -1,0 +1,10 @@
+#!name=汽水短剧
+#!desc=去刷短剧 VIP。静态转换自 WeiGiegie QX 重写（原 script.hub 转换链接已改为自托管），脚本仍引用作者原版。
+#!author=WeiGiegie
+#!homepage=https://t.me/GieGie777
+
+[Script]
+http-response ^https?:\/\/qs.szqibu.cn\/api\/user\/getUserinfo script-path=https://raw.githubusercontent.com/WeiGiegie/666/main/qsdj.js, requires-body=true, tag=汽水短剧
+
+[MITM]
+hostname = qs.szqibu.cn

@@ -1,0 +1,14 @@
+#!name=Telegram重定向
+#!desc=适用于安装了多个不同 Telegram 客户端的用户，用于在指定客户端中打开公开或私有群组及频道的 Telegram 短链。模块参数 app 填客户端 scheme：tg（官方）、sg（Swiftgram）、turrit、ime、ng（Nicegram）、lingo（Lingogram）。静态转换自可莉 Loon 插件。
+#!author=可莉🅥
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Telegram.png
+#!arguments=app:tg
+#!arguments-desc=app: 跳转的客户端 scheme，可选 tg / sg / turrit / ime / ng / lingo
+
+[URL Rewrite]
+^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9])\/?$ {{{app}}}://resolve?domain=$1 307
+^https:\/\/t\.me\/\+([A-Za-z0-9_-]+)\/?$ {{{app}}}://join?invite=$1 307
+
+[MITM]
+hostname = %APPEND% t.me

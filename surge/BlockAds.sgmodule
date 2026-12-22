@@ -1,0 +1,343 @@
+#!name=广告必须死
+#!desc=移除一些小广告，优化一些小功能。 静态转换自作者 Loon 插件（2026-12-17 15:05 版，原 script.hub 转换链接已改为自托管）；jq 规则已手工等价转换为 JS，脚本仍引用作者原版。
+#!author=RuCu6[https://github.com/RuCu6],fishdown[https://github.com/fishdown],wish[https://github.com/mist-whisper],Repcz[https://github.com/Repcz],ishowshu[https://github.com/ishowshu],ZenmoFeiShi[https://github.com/ZenmoFeiShi],fmz200[https://github.com/fmz200],可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://kelvinlab.wuyra.com
+#!icon=https://resource.wuyra.com/Icon/Tool_icon/120px/BlockAds.png
+
+[Rule]
+# 12306
+DOMAIN,ad.12306.cn,DIRECT
+# Apple
+DOMAIN,ca.iadsdk.apple.com,DIRECT
+DOMAIN-SUFFIX,advp.apple.com,REJECT
+DOMAIN-SUFFIX,iad-apple.com,REJECT
+DOMAIN-SUFFIX,iadsdk.apple.com,REJECT
+DOMAIN,advertising.apple.com,REJECT
+DOMAIN,api-adservices.apple.com,REJECT
+DOMAIN,apple.comscoreresearch.com,REJECT
+DOMAIN,banners.itunes.apple.com,REJECT
+DOMAIN,iad.apple.com,REJECT
+DOMAIN,iadcontent.apple.com,REJECT
+DOMAIN,iadctest.qwapi.com,REJECT
+DOMAIN,iadmoo.apple.com,REJECT
+DOMAIN,iadworkbench.apple.com,REJECT
+DOMAIN,launch.apple.com,REJECT
+DOMAIN,qwapi.apple.com,REJECT
+# 阿里巴巴
+DOMAIN-SUFFIX,ut.taobao.com,REJECT
+DOMAIN,dns.alidns.com,REJECT
+IP-CIDR,203.107.1.1/24,REJECT,no-resolve
+# 百度
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+# 百度地图
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,lc.map.baidu.com,REJECT
+IP-CIDR,180.76.76.112/32,REJECT,no-resolve
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+# 百度网盘
+AND,((DOMAIN-SUFFIX,pan.baidu.com),(PROTOCOL,TCP)),REJECT
+# 哔哩哔哩
+PROTOCOL,STUN,REJECT
+# DNS 无响应
+DOMAIN,adttrackingprd.hwwt8.com,REJECT
+# 飞猪旅行
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%A3%9E%E7%8C%AA%E6%97%85%E8%A1%8C*")),REJECT
+# 工商银行
+DOMAIN-SUFFIX,mall.icbc.com.cn,REJECT
+DOMAIN,pageviewp.icbc.com.cn,REJECT
+# 韩剧TV
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,da.bridgeturbo.com,REJECT
+DOMAIN,adx-os.bridgeturbo.com,REJECT
+DOMAIN,adx-bj.anythinktech.com,REJECT
+# 盒马
+AND,((URL-REGEX,^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch),(USER-AGENT,Hema4iPhone*)),REJECT
+# httpdns
+DOMAIN-KEYWORD,httpdns.,REJECT
+DOMAIN-KEYWORD,httpdns-,REJECT
+DOMAIN,hdns.ksyun.com,REJECT
+# 建设银行
+DOMAIN-KEYWORD,adv.ccb.com,REJECT
+# 蓝奏云
+DOMAIN,statics.woozooo.com,REJECT
+# Missav
+DOMAIN-SUFFIX,creative.myavlive.com,REJECT
+DOMAIN-SUFFIX,trackwilltrk.com,REJECT
+DOMAIN-SUFFIX,tsyndicate.com,REJECT
+# 猫眼
+DOMAIN,catdot.dianping.com,REJECT
+# 美团
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+# 美颜相机
+DOMAIN,aaid.uyunad.com,REJECT
+DOMAIN,adui.tg.meitu.com,REJECT
+# 农商银行防代理检测
+DOMAIN,msmp.abchina.com.cn,REJECT
+# Outlook
+DOMAIN-SUFFIX,adnxs-simple.com,REJECT
+DOMAIN-SUFFIX,adnxs.com,REJECT
+# 其他
+DOMAIN,affcpatrk.com,REJECT
+# 数字联盟
+DOMAIN-SUFFIX,shuzilm.cn,REJECT
+# Speedtest
+DOMAIN-KEYWORD,-adsystem.com,REJECT
+DOMAIN,ads.pubmatic.com,REJECT
+DOMAIN,id.hadron.ad.gt,REJECT
+# Talkatone
+DOMAIN-SUFFIX,gum.criteo.com,REJECT
+DOMAIN-SUFFIX,ads.inmobi.com,REJECT
+DOMAIN-SUFFIX,cdn2.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,sdk-dnt.ad.smaato.net,REJECT
+DOMAIN-SUFFIX,sdk-events.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,ow.pubmatic.com,REJECT
+DOMAIN-SUFFIX,bidder.criteo.com,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,wv.inner-active.mobi,REJECT
+DOMAIN-SUFFIX,c.amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,cr.adsappier.com,REJECT
+DOMAIN-SUFFIX,ads.inmobi.com,REJECT
+DOMAIN-SUFFIX,tappx.com,REJECT
+DOMAIN-SUFFIX,criteo.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,smaato.net,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+# DOMAIN-KEYWORD,googleads,REJECT
+DOMAIN-SUFFIX,adsappier.com,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,appiersig.com,REJECT
+# 晓晓优选
+DOMAIN-SUFFIX,adintl.cn,REJECT
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+DOMAIN-SUFFIX,1sapp.com,REJECT
+DOMAIN-SUFFIX,aiclk.com,REJECT
+DOMAIN-SUFFIX,adbiding.com,REJECT
+DOMAIN-SUFFIX,xwpbj.com,REJECT
+DOMAIN-SUFFIX,qiyukf.com,REJECT
+DOMAIN-SUFFIX,qttunion.com,REJECT
+DOMAIN-SUFFIX,fancyapi.com,REJECT
+DOMAIN-SUFFIX,ad.richmob.cn,REJECT
+DOMAIN-SUFFIX,api-htp.beizi.biz,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+DOMAIN-SUFFIX,yunxinfw.com,REJECT
+DOMAIN-SUFFIX,bridgeoos.com,REJECT
+DOMAIN-SUFFIX,cloooud.com,REJECT
+DOMAIN-SUFFIX,baihemob.com,REJECT
+DOMAIN-SUFFIX,ad.bwton.com,REJECT
+DOMAIN-SUFFIX,api.wxcjgg.cn,REJECT
+DOMAIN-SUFFIX,shunchangzhixing.com,REJECT
+IP-CIDR,114.132.165.205/32,REJECT,no-resolve
+# 云闪付开屏广告
+DOMAIN,ads.95516.com,REJECT
+DOMAIN,switch.cup.com.cn,REJECT
+
+[URL Rewrite]
+# 爱思助手
+(?i)^https:\/\/list-app-m\.i4\.cn\/(?:adclickcb|getHotSearchList|getopfstadinfo)\.xhtml - reject-200
+# Avple跳转弹窗
+(?i)^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js - reject-200
+# 阿里云盘
+(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders - reject-dict
+(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle - reject-dict
+# 阿里巴巴
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get - reject-dict
+(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad - reject-dict
+(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend - reject-dict
+(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.splash\.awesome\.get) - reject-dict
+(?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 - reject-dict
+# 百词斩开屏广告
+(?i)^http:\/\/advertise\.baicizhan\.com\/rpc\/advertise\/get_startup_ad - reject-dict
+# 百度云
+(?i)^https:\/\/pan\.baidu\.com\/(?:act\/|aipic\/|aisearch\/|api\/getsyscfg\?|buy\/adx?\/|rest\/) - reject-dict
+# Dsenrp55
+(?i)^https:\/\/dsenrp55\.com\/tabbar[356]$ https://dsenrp55.com/tabbar1 302
+# 大麦
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome\/ - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get\/ - reject-dict
+# 豆瓣
+(?i)^https:\/\/storage\.360buyimg\.com\/material-video\/video\/[a-f0-9]{32}\.mp4$ - reject-dict
+(?i)^https:\/\/img\d+\.360buyimg\.com\/pop\/jfs\/t\d+\/\d+\/\d+\/\d+\/\d+\/[A-Za-z0-9]{10,40}\/[A-Za-z0-9]{10,40}\.jpg$ - reject-dict
+(?i)^https:\/\/api\.douban\.com\/v2\/app_ads - reject-dict
+# 韩剧TV
+(?i)^https:\/\/mobads\.baidu\.com\/cpro\/ui\/mads\.php - reject-dict
+# 航旅纵横
+(?i)^https:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject-200
+# 和风天气
+(?i)^https:\/\/hfapp-service\.qweather\.net\/v2\.0\/app\/ad\/list\? - reject-dict
+# 盒马
+(?i)^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ - reject-dict
+# 黑料网
+(?i)^https?:\/\/stats\.kwvprfcr\.xyz - reject-200
+(?i)^https?:\/\/mc\.yandex\.ru - reject-200
+(?i)^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking - reject-dict
+# 建设银行
+(?i)^http:\/\/image1\.ccb\.com\/newsinfo\/eBranch\/check\/(?:nf\/newfin\/activity|po\/poortheme\/activity)\/\w+\.png - reject-200
+# 建行生活外卖(美团)弹窗广告
+(?i)^https:\/\/i\.waimai\.meituan\.com\/tsp\/open\/openh5\/home\/rcmd\?set - reject-dict
+# 建行生活外卖(美团)横幅广告
+(?i)^https:\/\/i\.waimai\.meituan\.com\/openh5\/homepage\/dsp\/resource\? - reject-dict
+# 交管12123
+(?i)^https:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver - reject-dict
+# 猫眼
+(?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpg\?imageMogr2\/quality\/ - reject-dict
+(?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpg|png)\?imageMogr2\/thumbnail\/(?:860x0|!165x165|!1049x1169) - reject-dict
+# 美丽修行
+(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/launch$ - reject-dict
+(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/popup$ - reject-dict
+(?i)^https:\/\/api\.bevol\.com\/personal\/page$ - reject-dict
+(?i)^https:\/\/api\.bevol\.com\/seach\/foundAndTopSearch$ - reject-dict
+# 美团 & 美团外卖
+(?i)^http:\/\/wmapi\.meituan\.com\/api\/v7\/(?:loadInfo|openscreen|startpicture) - reject-dict
+(?i)^https:\/\/flowplus\.meituan\.net\/v1\/mss_\w+\/linglong\/\d+\.jpg - reject-dict
+(?i)^https:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg - reject-dict
+(?i)^https:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_\d+\.json - reject-dict
+(?i)^https:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(?:brandcpt-vedio|waimai-alita)\/\w+\.zip$ - reject-dict
+# 米家
+(?i)^https:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(?:banner|carousel\/banners|myTab|openingBanner) - reject-dict
+# PornHub
+(?i)^https:\/\/(?:cn|www)\.pornhub\.com\/_xa\/ads(_batch)?\? - reject-200
+# 全家 开屏广告
+(?i)^https:\/\/fmapp\.chinafamilymart\.com\.cn\/api\/app\/market\/start\/ad - reject-dict
+# 淘票票
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise\/ - reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopitemadvertiseapi\.queryadvertise\/ - reject-dict
+# 网上国网
+(?i)^https:\/\/osg-service\.sgcc\.com\.cn:18600\/emss-pfa-appset-front\/bootpageoutter\/ - reject-dict
+# 下厨房
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ - reject-dict
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/account\/feeds_v7\.json - reject-dict
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage1810\/init_page\.json - reject-dict
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/mark_mission\/get_sticker_info\.json - reject-dict
+(?i)^https:\/\/api\.m\.mi\.com\/(?:v1\/(?:app\/popup_info|home\/page_feed|misearch\/search_input)|v2\/search\/search_default) - reject-dict
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/(?:rec\/merge\/|skywheel\/mishop\/splash) - reject-dict
+# 小熊拦截 移除更新弹窗
+(?i)^https:\/\/spamblocker-api\.zeekstudio\.com\/profile - reject-dict
+(?i)^https:\/\/spamblocker-api\.zeekstudio\.com\/checkVersion - reject-dict
+# 晓晓优选
+(?i)^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/get_big_module_bottom_ad - reject-200
+(?i)^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/get_index_activity_list_ad - reject-200
+(?i)^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/bottom_banner - reject-200
+(?i)^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/new_banner\? - reject-200
+# 弹窗广告
+(?i)^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/agent_ad - reject-200
+# 右下角的悬浮广告
+(?i)^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/activity\/show - reject-200
+(?i)^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/client\/urban\/activity\/index\/data\?agentId=12 - reject-200
+# 禁止上报设备信息
+(?i)^https?:\/\/statistic\.live\.126\.net\/statics\/report\/common\/form - reject-200
+# 移除开屏广告
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash - reject-dict
+# 移除单集总结和ai总结
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai - reject-dict
+# 移除小宇宙搜索框内容
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/(search\/get|category\/list-daily) - reject-dict
+# 云闪付
+(?i)^https:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1 - reject-200
+# 转转小程序弹窗广告
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\?cateId - reject-dict
+# 追觅DREAME
+(?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/advertisement\/ - reject-dict
+(?i)^https:\/\/cn-mall\.dreame\.tech\/dreame-mall\/api\/v1\/tag\/list$ - reject-dict
+(?i)^https:\/\/cn-wxmall\.dreame\.tech\/main\/goods\/get-topgoods$ - reject-dict
+
+[Header Rewrite]
+# Missav 功能扩展
+http-request (?i)^https?:\/\/([^\/]*\.)?(surrit\.com|missav\.ai) header-add User-Agent Mozilla/5.0 (iPhone; CPU iPhone OS 19_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.2 Mobile/15E148 Safari/604.1
+# Missav 功能扩展
+http-request (?i)^https?:\/\/([^\/]*\.)?(surrit\.com|missav\.ai) header-add Referer https://missav.ws
+# RuCu6 插件站解除 UA 限制 //rucu6.pages.dev
+http-request (?i)^https:\/\/rucu6\.pages\.dev\/(?:Plugins|Scripts)\/ header-replace User-Agent Loon/3.5.4
+
+[Script]
+BlockAds-Body = type=http-response,pattern=(?i)^https:\/\/dsenrp55\.com\/tabbar,requires-body=true,argument=case-0,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/,requires-body=true,argument=case-1,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-2 = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/,requires-body=true,argument=case-2,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-3 = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/,requires-body=true,argument=case-3,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# ^https:\/\/github\.com\/ header-replace Accept-Language en-us
+BlockAds-Req = type=http-request,pattern=(?i)^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/),argument=case-4,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-4 = type=http-response,pattern=(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$,requires-body=true,argument=case-5,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-5 = type=http-response,pattern=(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$,requires-body=true,argument=case-6,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-6 = type=http-response,pattern=(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$,requires-body=true,argument=case-7,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-7 = type=http-response,pattern=(?i)^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$,requires-body=true,argument=case-8,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 移除球竞弹窗推广、我的页面推广、轮播广告
+BlockAds-JSON-8 = type=http-response,pattern=(?i)^https?:\/\/gateway-api\.yizhilive\.com\/api\/v2\/index\/carouses\/(3|6|8|11)(\?.*)?$,requires-body=true,argument=case-9,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 移除球竞轮播广告
+BlockAds-JSON-9 = type=http-response,pattern=(?i)^https?:\/\/gateway-api\.yizhilive\.com\/api\/v3\/index\/all\?.*position=2.*$,requires-body=true,argument=case-10,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-10 = type=http-response,pattern=(?i)^https?:\/\/gateway-api\.yizhilive\.com\/api\/v2\/mine\/userInfo(\?.*)?$,requires-body=true,argument=case-11,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-11 = type=http-response,pattern=(?i)^https:\/\/gateway-api\.yizhilive\.com\/api\/v3\/column\/all,requires-body=true,argument=case-12,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# Reddit
+BlockAds-JSON-12 = type=http-response,pattern=(?i)^https?:\/\/gql(-fed)?\.reddit\.com,requires-body=true,argument=case-13,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-13 = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/,requires-body=true,argument=case-14,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-14 = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/,requires-body=true,argument=case-15,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-15 = type=http-response,pattern=(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.aristotle\.get\/,requires-body=true,argument=case-16,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 推栏
+BlockAds-JSON-16 = type=http-response,pattern=(?i)^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$,requires-body=true,argument=case-17,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 万达电影APP弹窗和搜索框信息流广告及小程序弹窗广告
+BlockAds-JSON-17 = type=http-response,pattern=(?i)^https:\/\/misc-api-prd-mx\.wandafilm\.com\/commend\/common_banner_batch\.api,requires-body=true,argument=case-18,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-18 = type=http-response,pattern=(?i)^https:\/\/front-gateway-c\.wandafilm\.com\/content\/search_input_integrate\.api,requires-body=true,argument=case-19,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-Body-2 = type=http-response,pattern=(?i)^https?:\/\/misc-api-prd-mx\.wandafilm\.com\/commend\/common_banner_batch\.api\?bannerInfos=%5B%7B%22cinemaI,requires-body=true,argument=case-20,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-19 = type=http-response,pattern=(?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json$,requires-body=true,argument=case-21,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-20 = type=http-response,pattern=(?i)^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$,requires-body=true,argument=case-22,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-21 = type=http-response,pattern=(?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/ranking_list\/paged_homepage_ranking_list_section_v2\.json$,requires-body=true,argument=case-23,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 小米商城
+BlockAds-JSON-22 = type=http-response,pattern=(?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView,requires-body=true,argument=case-24,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 首页净化
+BlockAds-JSON-23 = type=http-response,pattern=(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list,requires-body=true,argument=case-25,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 发现页净化，只留为你推荐和榜单
+BlockAds-JSON-24 = type=http-response,pattern=(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/tab\/discovery\/list,requires-body=true,argument=case-26,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 精选页净化，去掉顶部横栏、播客寻宝和 TA 们开始创作新播客
+BlockAds-JSON-25 = type=http-response,pattern=(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/tab\/featured\/list,requires-body=true,argument=case-27,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 移除小宇宙相关内容模块（相关节目/相关单集/搜索框推广位）
+BlockAds-JSON-26 = type=http-response,pattern=(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/(related-podcast|related-episode|operation-resource)\/list,requires-body=true,argument=case-28,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-Body-3 = type=http-response,pattern=(?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/common-plugin$,requires-body=true,argument=case-29,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+BlockAds-JSON-27 = type=http-response,pattern=(?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$,requires-body=true,argument=case-30,script-path=https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/refs/heads/main/surge/BlockAds-helper.js
+# 12306
+移除12306开屏广告 = type=http-request,pattern=(?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/12306.js
+移除12306应用内广告 = type=http-request,pattern=(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$,script-path=https://resource.wuyra.com/Script/BlockAds/header.js
+# 阿里云盘
+移除阿里云盘广告 = type=http-response,pattern=(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets),requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Adrive.js
+移除阿里云盘广告-2 = type=http-response,pattern=(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Adrive.js
+# 阿里巴巴
+移除阿里巴巴广告 = type=http-response,pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get),requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BlockAds.js
+移除阿里巴巴广告-2 = type=http-response,pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BlockAds.js
+# 百度防跳转
+百度防跳转 = type=http-response,pattern=(?i)^https:\/\/boxer\.baidu\.com\/scheme\?scheme,script-path=https://resource.wuyra.com/Script/BlockAds/BaiduNoRedirect.js
+# 百度首页
+移除百度首页广告 = type=http-response,pattern=(?i)^https:\/\/(?:www|m)\.baidu\.com(\/|\/\?(tn=&)?from=\d+\w)?$,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BaiduIndex.js
+# 百度知道
+移除百度知道广告 = type=http-response,pattern=(?i)^https:\/\/zhidao\.baidu\.com\/(?:question|index|\?fr|\?word),requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BaiduZhidao.js
+# 豆瓣网页
+移除豆瓣网页广告 = type=http-response,pattern=(?i)^https:\/\/m\.douban\.com\/(?:movie|tv)\/subject\/,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BlockAds.js
+# 草榴社区
+移除草榴社区广告 = type=http-response,pattern=(?i)^https:\/\/2023\.redircdn\.com\/web\/mob_post\.js\?,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BlockAds.js
+# Dsenrp55
+移除Dsenrp55广告 = type=http-request,pattern=(?i)^https:\/\/ghfgnm\.com\/mmapi\/m3u8\/p\/.+\.m3u8,requires-body=true,timeout=60,script-path=https://resource.wuyra.com/Script/BlockAds/Dsenrp55.js
+# JavDB
+移除JavDB广告 = type=http-response,pattern=(?i)^https:\/\/javdb\.com\/,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Javdb.js
+# 建行生活全面净化
+移除建行生活广告 = type=http-response,pattern=(?i)^https:\/\/yunbusiness\.ccb\.com\/clp_service|basic_service\/txCtrl\?txcode=,requires-body=true,timeout=20,script-path=https://resource.wuyra.com/Script/BlockAds/CCB.js
+# 黑料网
+黑料网净化 = type=http-response,pattern=(?i)^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/),requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/hlw_remove_ads.js
+# 小米商城
+移除小米商城广告 = type=http-response,pattern=(?i)^https:\/\/api\.m\.mi\.com\/v1\/app\/start,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/BlockAds.js
+# 中国移动云盘
+移除中国移动云盘广告 = type=http-response,pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Cloud139.js
+移除中国移动云盘广告-2 = type=http-response,pattern=(?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent,requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Cloud139.js
+# 转转小程序多处横幅广告悬浮广告
+移除转转广告 = type=http-response,pattern=(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/(?:transfer\/getpersonalcenter\?entChanl=&uiType=1&from=1089|v2\/zzlogic\/mywxcontinenthomepage\?from=1089),requires-body=true,script-path=https://resource.wuyra.com/Script/BlockAds/Zhuan.js
+
+[MITM]
+hostname = %APPEND% ad.12306.cn, mobile.12306.cn, list-app-m.i4.cn, *api.alipan.com, member.alipan.com, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, pan.baidu.com, 2023.redircdn.com, www.washpayer.com, api.douban.com, *.360buyimg.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, adserviceretry.kglink.cn, p0.pipi.cn, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, osg-service.sgcc.com.cn, api.m.mi.com, home.mi.com, shop-api.retail.mi.com, wallet.95516.com, mobilepaas.abchina.com.cn, ad.mcloud.139.com, jzts.cmpassport.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, asserts.avple.tv, javdb.com, *.pornhub.com, 18hlw.com, lneuk.rslsilne.cc, 7054s.rbcmpeu.org, d2bkn61acaxm61.cloudfront.net, dsenrp55.com, ghfgnm.com, api.xiaoyuzhoufm.com, mobads.baidu.com, fmapp.chinafamilymart.com.cn, spamblocker-api.zeekstudio.com, misc-api-prd-mx.wandafilm.com, elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, www1.elecfans.com, nr-op.elemecdn.com, img.alicdn.com, front-gateway-c.wandafilm.com, gql.reddit.com, gql-fed.reddit.com, app.zhuanzhuan.com, i.waimai.meituan.com, yunbusiness.ccb.com, 114.115.217.129, oss.umetrip.com, gw.xiaocantech.com, m.pvp.xoyo.com, api.bevol.com, gateway-api.yizhilive.com, cn-mall.dreame.tech, cn-wxmall.dreame.tech, cn.iot.dreame.tech, api.xiachufang.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, *heiliao*, *hlwxx*, *hlcx*, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, surrit.com, *.surrit.com, missav.ai, *.missav.ai, m.douban.com, rucu6.pages.dev

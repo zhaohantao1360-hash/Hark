@@ -1,0 +1,9 @@
+#!name=One
+#!desc=One一个 解锁点播去除广告。静态转换自作者 Loon 插件（2026-12-22，原 script.hub 转换链接已改为自托管），脚本仍引用作者原版。注意：One 域名轮换频繁，静态版域名过期后需重新转换。
+#!icon=https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/one.png
+
+[Script]
+One解锁插件 = type=http-request,pattern=^https?:\/\/((?:\w*api|jmtp)\.(?:43b8477\.com|apubis\.com|einhn4\.com|53cuk7g\.com|em1oifd0\.com|pjq6he\.com|zbdk8ws\.com|f38khx\.com|deyhhc3\.com|68f4deb\.com|3459381\.com|61c76a0\.com|87735d5\.com|afe9a49\.com|c6dd5cc\.com|2b37894\.com|35a46dd\.com|5ce3771\.com|632d809\.com|b675211\.com|a9a2bc4\.com|8eb269a\.com|4c86d03\.com|979bb9e\.com|988068b\.com|9cbd862\.com|c2e777b\.com|b676039\.com|ab1e7ee\.com|5ed249d\.com|2b1daea\.com|4934430\.com|645fb8d\.com|5ebd5d\.com|k55n2r\.com|26bb4xt\.com|vf5x3hv\.com|fexsqz\.com|ec53y2t\.com|j7y675\.com|nj5byj6j\.com|ecmxb7e\.com))\/(v\d+\.\d+)\/((?:bootstrap|user|article|my|navigation|ad|share|vip|sendsms|refresh|comment|search|area|panda|actor|notice|message|game|wallet|feed|rank|topic|novel|live|popup)(?=\/|$|[?#])(?:\/[\w\/.-]*)?),requires-body=true,script-path=https://one-api.zzxu.de/one/loon.js
+
+[MITM]
+hostname = %APPEND% *.43b8477.com, *.apubis.com, *.einhn4.com, *.53cuk7g.com, *.em1oifd0.com, *.pjq6he.com, *.zbdk8ws.com, *.f38khx.com, *.deyhhc3.com, *.68f4deb.com, *.3459381.com, *.61c76a0.com, *.87735d5.com, *.afe9a49.com, *.c6dd5cc.com, *.2b37894.com, *.35a46dd.com, *.5ce3771.com, *.632d809.com, *.b675211.com, *.a9a2bc4.com, *.8eb269a.com, *.4c86d03.com, *.979bb9e.com, *.988068b.com, *.9cbd862.com, *.c2e777b.com, *.b676039.com, *.ab1e7ee.com, *.5ed249d.com, *.2b1daea.com, *.4934430.com, *.645fb8d.com, *.5ebd5d.com, *.k55n2r.com, *.26bb4xt.com, *.vf5x3hv.com, *.fexsqz.com, *.ec53y2t.com, *.j7y675.com, *.nj5byj6j.com, *.ecmxb7e.com

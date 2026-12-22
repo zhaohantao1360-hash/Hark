@@ -1,0 +1,11 @@
+#!name=奶茶视频
+#!desc=去除全局广告、解锁会员权限。静态转换自作者 Loon 插件（原 script.hub 转换链接已改为自托管），脚本仍引用作者原版。
+#!author=𝐎𝐍𝐙𝟑𝐕
+#!homepage=https://t.me/onz3v_channel
+#!icon=https://cdn.jsdelivr.net/gh/Yuheng0101/X@refs/heads/main/Assets/ncsp.png
+
+[Script]
+奶茶视频解锁 = type=http-response,pattern=^https?:\/\/newapi.+\.(sbhq85ek|bhw6gjej)\.c(n|om)\/api\/(video\/play(New|Video)|user\/read|bootstrap|operation\/ads|popup\/|video\/recommend|v1\/homeIndex|rich_new\/index|recommend\/flow|content\/getNav|monographic\/list),requires-body=true,timeout=30,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/NaiCha/index.js
+
+[MITM]
+hostname = %APPEND% newapicf.sbhq85ek.com, newapisd.bhw6gjej.com
